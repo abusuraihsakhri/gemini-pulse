@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=380">
+  <title>Gemini Pulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <header class="header">
+    <span class="header__icon" aria-hidden="true">✦</span>
+    <h1 class="header__title">Gemini Pulse</h1>
+  </header>
+
+  <!-- ── Gauges ─────────────────────────────────────────── -->
+  <section class="gauges" aria-label="Usage gauges">
+
+    <!-- Session gauge -->
+    <div class="gauge" id="gauge-session">
+      <h2 class="gauge__label">Session Usage</h2>
+      <p class="gauge__sublabel">5-hour window</p>
+      <div class="gauge__ring-wrap">
+        <svg class="gauge__svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="gauge__track" cx="60" cy="60" r="52"></circle>
+          <circle class="gauge__fill" id="gauge-session-fill" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <span class="gauge__pct" id="gauge-session-pct">0%</span>
+      </div>
+    </div>
+
+    <!-- Weekly gauge -->
+    <div class="gauge" id="gauge-weekly">
+      <h2 class="gauge__label">Weekly Usage</h2>
+      <p class="gauge__sublabel">7-day window</p>
+      <div class="gauge__ring-wrap">
+        <svg class="gauge__svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="gauge__track" cx="60" cy="60" r="52"></circle>
+          <circle class="gauge__fill" id="gauge-weekly-fill" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <span class="gauge__pct" id="gauge-weekly-pct">0%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stats grid ─────────────────────────────────────── -->
+  <section class="stats" aria-label="Detailed statistics">
+    <div class="stat-card">
+      <span class="stat-card__label">Messages</span>
+      <span class="stat-card__value" id="stat-messages">— / —</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Token Estimate</span>
+      <span class="stat-card__value" id="stat-tokens">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Current Model</span>
+      <span class="stat-card__value" id="stat-model">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Session Resets In</span>
+      <span class="stat-card__value" id="stat-session-reset">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card__label">Weekly Resets In</span>
+      <span class="stat-card__value" id="stat-weekly-reset">—</span>
+    </div>
+  </section>
+
+  <!-- ── Quick link ─────────────────────────────────────── -->
+  <div class="actions">
+    <button class="btn-link" id="btn-official-usage" type="button">
+      View Official Usage
+    </button>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="footer">
+    <span>Gemini Pulse</span>
+    <span class="footer__version">v1.0.0</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

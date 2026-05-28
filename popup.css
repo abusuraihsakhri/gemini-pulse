@@ -1,0 +1,293 @@
+/* ================================================================
+   Gemini Pulse — Popup Stylesheet
+   Premium dark theme matching Gemini's aesthetic
+   ================================================================ */
+
+/* ── Reset & Base ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Surfaces */
+  --bg-start: #1a1a2e;
+  --bg-end: #16213e;
+  --surface: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.08);
+
+  /* Accents */
+  --primary: #8ab4f8;
+  --secondary: #c084fc;
+
+  /* Semantic gauge colours */
+  --gauge-green: #34d399;
+  --gauge-amber: #fbbf24;
+  --gauge-red: #f87171;
+
+  /* Text */
+  --text-primary: #e8eaed;
+  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-dim: rgba(255, 255, 255, 0.35);
+
+  /* Geometry */
+  --popup-w: 23.75rem;  /* 380px */
+  --radius-lg: 1rem;
+  --radius-md: 0.75rem;
+  --radius-sm: 0.5rem;
+
+  /* Gauge ring */
+  --ring-circumference: 326.73;  /* 2 × π × 52 */
+}
+
+body {
+  width: var(--popup-w);
+  min-height: 30rem;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: linear-gradient(160deg, var(--bg-start), var(--bg-end));
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem 0.75rem;
+}
+
+.header__icon {
+  font-size: 1.25rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50%      { opacity: 0.7; transform: scale(1.15) rotate(15deg); }
+}
+
+.header__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, var(--text-primary), var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Gauge section ──────────────────────────────────────────────── */
+.gauges {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0.5rem 1.25rem 0.75rem;
+}
+
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  padding: 0.875rem 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gauge:hover {
+  background: var(--surface-hover);
+}
+
+.gauge__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.gauge__sublabel {
+  font-size: 0.625rem;
+  color: var(--text-dim);
+  margin-bottom: 0.5rem;
+}
+
+/* Ring wrapper — positions the percentage text over the SVG */
+.gauge__ring-wrap {
+  position: relative;
+  width: 7rem;
+  height: 7rem;
+}
+
+.gauge__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gauge__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 7;
+}
+
+.gauge__fill {
+  fill: none;
+  stroke: var(--gauge-green);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: var(--ring-circumference);
+  stroke-dashoffset: var(--ring-circumference);
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              stroke 0.5s ease;
+  /* Glow effect */
+  filter: drop-shadow(0 0 6px var(--gauge-green));
+}
+
+/* Dynamic glow colour classes — set by JS */
+.gauge__fill--green  { stroke: var(--gauge-green);  filter: drop-shadow(0 0 6px var(--gauge-green)); }
+.gauge__fill--amber  { stroke: var(--gauge-amber);  filter: drop-shadow(0 0 6px var(--gauge-amber)); }
+.gauge__fill--red    { stroke: var(--gauge-red);     filter: drop-shadow(0 0 8px var(--gauge-red)); }
+
+.gauge__pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+/* ── Stats grid ─────────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0 1.25rem 0.5rem;
+}
+
+/* Let the last card (if odd count) span full width */
+.stats .stat-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+
+.stat-card__label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+
+.stat-card__value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Actions ────────────────────────────────────────────────────── */
+.actions {
+  padding: 0.375rem 1.25rem 0.5rem;
+}
+
+.btn-link {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  transition: color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Gradient border via pseudo-element */
+.btn-link::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.btn-link:hover {
+  box-shadow: 0 0 18px rgba(138, 180, 248, 0.18),
+              0 0 6px rgba(192, 132, 252, 0.15);
+}
+
+.btn-link:hover::before {
+  opacity: 1;
+}
+
+.btn-link:active {
+  transform: scale(0.98);
+}
+
+/* ── Footer ─────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1.25rem 0.75rem;
+  font-size: 0.625rem;
+  color: var(--text-dim);
+}
+
+.footer__version {
+  font-weight: 500;
+  color: var(--text-secondary);
+}

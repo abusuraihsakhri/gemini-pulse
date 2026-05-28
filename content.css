@@ -1,0 +1,93 @@
+/* =====================================================
+   Gemini Pulse — Integrated Content Styles
+   Injected near the chat input for gemini.google.com
+   ===================================================== */
+
+:root {
+  --gp-bg: transparent;
+  --gp-text: var(--gemini-sys-color-on-surface, #e2e2ea);
+  --gp-text-dim: var(--gemini-sys-color-on-surface-variant, rgba(226, 226, 234, 0.6));
+  --gp-blue: #8ab4f8;
+  --gp-purple: #c084fc;
+  --gp-green: #34d399;
+  --gp-amber: #fbbf24;
+  --gp-red: #f87171;
+  --gp-font: 'Inter', 'Google Sans', system-ui, -apple-system, sans-serif;
+}
+
+#gemini-pulse-inline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 4px 12px;
+  font-family: var(--gp-font);
+  font-size: 12px;
+  color: var(--gp-text);
+  width: 100%;
+  box-sizing: border-box;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.gp-inline-metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gp-inline-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gp-text-dim);
+  white-space: nowrap;
+}
+
+.gp-inline-bar-wrap {
+  width: 150px;
+  height: 4px;
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gp-inline-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.gp-fill-green { background: var(--gp-green); }
+.gp-fill-amber { background: var(--gp-amber); }
+.gp-fill-red { background: var(--gp-red); }
+
+.gp-inline-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--gp-text-dim);
+}
+
+.gp-inline-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gp-inline-stat-val {
+  font-weight: 600;
+  color: var(--gp-text);
+}
+
+#gemini-pulse-hidden-frame {
+  width: 0 !important;
+  height: 0 !important;
+  border: none !important;
+  visibility: hidden !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  pointer-events: none !important;
+}
